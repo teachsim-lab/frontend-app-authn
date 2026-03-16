@@ -9,12 +9,19 @@ export const HTML_REGEX = /<|>/u;
 // regex from backend
 export const INVALID_NAME_REGEX = /https?:\/\/(?:[-\w.]|(?:%[\da-fA-F]{2}))*/g;
 
-const validateName = (value, formatMessage) => {
+const validateName = (value, formatMessage, fieldType = 'first_name') => {
   let fieldError = '';
+  const emptyMessageKey = fieldType === 'first_name' 
+    ? 'empty.firstname.field.error' 
+    : 'empty.lastname.field.error';
+  const validationMessageKey = fieldType === 'first_name'
+    ? 'firstname.validation.message'
+    : 'lastname.validation.message';
+
   if (!value.trim()) {
-    fieldError = formatMessage(messages['empty.name.field.error']);
+    fieldError = formatMessage(messages[emptyMessageKey]);
   } else if (URL_REGEX.test(value) || HTML_REGEX.test(value) || INVALID_NAME_REGEX.test(value)) {
-    fieldError = formatMessage(messages['name.validation.message']);
+    fieldError = formatMessage(messages[validationMessageKey]);
   }
   return fieldError;
 };

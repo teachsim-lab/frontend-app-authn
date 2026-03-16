@@ -27,21 +27,22 @@ const NameField = (props) => {
   const {
     handleErrorChange,
     shouldFetchUsernameSuggestions,
+    fieldType = 'first_name',
   } = props;
 
   const handleOnBlur = (e) => {
     const { value } = e.target;
-    const fieldError = validateName(value, formatMessage);
+    const fieldError = validateName(value, formatMessage, fieldType);
     if (fieldError) {
-      handleErrorChange('name', fieldError);
+      handleErrorChange(props.name, fieldError);
     } else if (shouldFetchUsernameSuggestions && !validationApiRateLimited) {
       dispatch(fetchRealtimeValidations({ name: value }));
     }
   };
 
   const handleOnFocus = () => {
-    handleErrorChange('name', '');
-    dispatch(clearRegistrationBackendError('name'));
+    handleErrorChange(props.name, '');
+    dispatch(clearRegistrationBackendError(props.name));
   };
 
   return (
@@ -56,11 +57,13 @@ const NameField = (props) => {
 NameField.defaultProps = {
   errorMessage: '',
   shouldFetchUsernameSuggestions: false,
+  fieldType: 'first_name',
 };
 
 NameField.propTypes = {
   errorMessage: PropTypes.string,
   shouldFetchUsernameSuggestions: PropTypes.bool,
+  fieldType: PropTypes.oneOf(['first_name', 'last_name']),
   value: PropTypes.string.isRequired,
   handleChange: PropTypes.func.isRequired,
   handleErrorChange: PropTypes.func.isRequired,

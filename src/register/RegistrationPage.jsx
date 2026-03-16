@@ -309,14 +309,24 @@ const RegistrationPage = (props) => {
             />
             <Form id="registration-form" name="registration-form">
               <NameField
-                name="name"
-                value={formFields.name}
-                shouldFetchUsernameSuggestions={!formFields.username.trim()}
+                name="first_name"
+                value={formFields.first_name}
                 handleChange={handleOnChange}
                 handleErrorChange={handleErrorChange}
-                errorMessage={errors.name}
-                helpText={[formatMessage(messages['help.text.name'])]}
-                floatingLabel={formatMessage(messages['registration.fullname.label'])}
+                errorMessage={errors.first_name}
+                helpText={[formatMessage(messages['help.text.firstname'])]}
+                floatingLabel={formatMessage(messages['registration.firstname.label'])}
+                fieldType="first_name"
+              />
+              <NameField
+                name="last_name"
+                value={formFields.last_name}
+                handleChange={handleOnChange}
+                handleErrorChange={handleErrorChange}
+                errorMessage={errors.last_name}
+                helpText={[formatMessage(messages['help.text.lastname'])]}
+                floatingLabel={formatMessage(messages['registration.lastname.label'])}
+                fieldType="last_name"
               />
               <EmailField
                 name="email"

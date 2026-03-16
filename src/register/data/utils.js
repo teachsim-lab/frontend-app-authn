@@ -42,11 +42,17 @@ export const isFormValid = (
 
   Object.keys(payload).forEach(key => {
     switch (key) {
-    case 'name':
-      if (!fieldErrors.name) {
-        fieldErrors.name = validateName(payload.name, formatMessage);
+    case 'first_name':
+      if (!fieldErrors.first_name) {
+        fieldErrors.first_name = validateName(payload.first_name, formatMessage, 'first_name');
       }
-      if (fieldErrors.name) { isValid = false; }
+      if (fieldErrors.first_name) { isValid = false; }
+      break;
+    case 'last_name':
+      if (!fieldErrors.last_name) {
+        fieldErrors.last_name = validateName(payload.last_name, formatMessage, 'last_name');
+      }
+      if (fieldErrors.last_name) { isValid = false; }
       break;
     case 'email': {
       if (!fieldErrors.email) {
@@ -135,6 +141,7 @@ export const prepareRegistrationPayload = (
   }
 
   payload.totalRegistrationTime = totalRegistrationTime;
+  payload.name = `${payload.first_name || ''} ${payload.last_name || ''}`.trim();
   payload = snakeCaseObject(payload);
 
   // add query params to the payload

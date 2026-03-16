@@ -24,13 +24,13 @@ export const defaultState = {
       marketingEmailsOptIn: true,
     },
     formFields: {
-      name: '', email: '', username: '', password: '',
+      first_name: '', last_name: '', email: '', username: '', password: '',
     },
     emailSuggestion: {
       suggestion: '', type: '',
     },
     errors: {
-      name: '', email: '', username: '', password: '',
+      first_name: '', last_name: '', email: '', username: '', password: '',
     },
   },
   validations: null,

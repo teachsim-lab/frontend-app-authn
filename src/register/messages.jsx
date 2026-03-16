@@ -12,6 +12,16 @@ const messages = defineMessages({
     defaultMessage: 'Full name',
     description: 'Label that appears above fullname field',
   },
+  'registration.firstname.label': {
+    id: 'registration.firstname.label',
+    defaultMessage: 'First name',
+    description: 'Label that appears above firstname field',
+  },
+  'registration.lastname.label': {
+    id: 'registration.lastname.label',
+    defaultMessage: 'Last name',
+    description: 'Label that appears above lastname field',
+  },
   'registration.email.label': {
     id: 'registration.email.label',
     defaultMessage: 'Email',
@@ -38,6 +48,16 @@ const messages = defineMessages({
     description: 'Text for opt in option on register page.',
   },
   // Help text
+  'help.text.firstname': {
+    id: 'help.text.firstname',
+    defaultMessage: 'This first name will be used by any certificates that you earn.',
+    description: 'Help text for firstname field on registration page',
+  },
+  'help.text.lastname': {
+    id: 'help.text.lastname',
+    defaultMessage: 'This last name will be used by any certificates that you earn.',
+    description: 'Help text for lastname field on registration page',
+  },
   'help.text.name': {
     id: 'help.text.name',
     defaultMessage: 'This name will be used by any certificates that you earn.',
@@ -80,6 +100,16 @@ const messages = defineMessages({
     id: 'empty.name.field.error',
     defaultMessage: 'Enter your full name',
     description: 'Error message for empty fullname field',
+  },
+  'empty.firstname.field.error': {
+    id: 'empty.firstname.field.error',
+    defaultMessage: 'Enter your first name',
+    description: 'Error message for empty firstname field',
+  },
+  'empty.lastname.field.error': {
+    id: 'empty.lastname.field.error',
+    defaultMessage: 'Enter your last name',
+    description: 'Error message for empty lastname field',
   },
   'empty.email.field.error': {
     id: 'empty.email.field.error',
@@ -125,6 +155,16 @@ const messages = defineMessages({
     id: 'name.validation.message',
     defaultMessage: 'Enter a valid name',
     description: 'Validation message that appears when fullname contain URL',
+  },
+  'firstname.validation.message': {
+    id: 'firstname.validation.message',
+    defaultMessage: 'Enter a valid first name',
+    description: 'Validation message that appears when first name contain URL',
+  },
+  'lastname.validation.message': {
+    id: 'lastname.validation.message',
+    defaultMessage: 'Enter a valid last name',
+    description: 'Validation message that appears when last name contain URL',
   },
   'password.validation.message': {
     id: 'password.validation.message',
